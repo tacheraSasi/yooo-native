@@ -40,6 +40,13 @@ export interface OtpInputTheme {
   focusedPinCodeContainerStyle?: ViewStyle;
   disabledPinCodeContainerStyle?: ViewStyle;
   placeholderTextStyle?: TextStyle;
+  /** Applied to placeholder cells; wins over `pinCodeContainerStyle` / filled styles. */
+  placeholderPinCodeContainerStyle?: ViewStyle;
+  /**
+   * Applied to all cells while the `error` prop is set.
+   * Wins over focused/filled border colors unless it sets its own.
+   */
+  errorPinCodeContainerStyle?: ViewStyle;
 }
 
 export interface OtpInputProps {
@@ -64,9 +71,35 @@ export interface OtpInputProps {
   hideStick?: boolean;
   /** Blinking duration (ms) of the caret stick (default: `350`). */
   focusStickBlinkingDuration?: number;
-  /** Mask entered characters with `•`. */
+  /** Mask entered characters (see `secureCharacter`). */
   secureTextEntry?: boolean;
+  /** Character shown per entered digit when `secureTextEntry` is set (default: `'•'`). */
+  secureCharacter?: string;
+  /**
+   * Style overrides for container, cells, text, and caret stick.
+   * Precedence (lowest → highest): built-in defaults, `cellWidth` /
+   * `cellHeight` / `cellBorderRadius`, `theme.pinCodeContainerStyle`,
+   * focused, filled, placeholder, error, disabled styles.
+   */
   theme?: OtpInputTheme;
+  /** Container style. Applied before `theme.containerStyle`. */
+  style?: ViewStyle;
+  /** Width of each digit cell (default: `44`). */
+  cellWidth?: number;
+  /** Height of each digit cell (default: `60`). */
+  cellHeight?: number;
+  /**
+   * Fixed gap between cells. When set, cells are laid out from the
+   * start with this gap instead of being spread across the full width.
+   */
+  cellGap?: number;
+  /** Corner radius of each digit cell (default: `12`). */
+  cellBorderRadius?: number;
+  /**
+   * Show the error state: destructive border on all cells
+   * (or `theme.errorPinCodeContainerStyle` when provided).
+   */
+  error?: boolean;
   disabled?: boolean;
   textInputProps?: TextInputProps;
   textProps?: TextProps;
@@ -153,6 +186,23 @@ const VerticalStick: FC<VerticalStickProps> = memo(
  *   onFilled={(code) => verify(code)}
  * />
  * ```
+ *
+ * @example Customized look
+ * ```tsx
+ * <OtpInput
+ *   numberOfDigits={4}
+ *   cellWidth={56}
+ *   cellHeight={64}
+ *   cellGap={12}
+ *   cellBorderRadius={16}
+ *   error={hasError}
+ *   theme={{
+ *     pinCodeContainerStyle: { backgroundColor: '#F2F2F7' },
+ *     focusedPinCodeContainerStyle: { borderWidth: 2 },
+ *     pinCodeTextStyle: { fontSize: 22, fontWeight: '700' },
+ *   }}
+ * />
+ * ```
  */
 export const OtpInput = forwardRef<OtpInputRef, OtpInputProps>((props, ref) => {
   const colors = useYoooColors();
@@ -176,7 +226,14 @@ export const OtpInput = forwardRef<OtpInputRef, OtpInputProps>((props, ref) => {
     hideStick,
     focusStickBlinkingDuration,
     secureTextEntry = false,
+    secureCharacter = '•',
     theme = {},
+    style,
+    cellWidth = 44,
+    cellHeight = 60,
+    cellGap,
+    cellBorderRadius = 12,
+    error = false,
     textInputProps,
     textProps,
     type = 'numeric',
@@ -192,6 +249,8 @@ export const OtpInput = forwardRef<OtpInputRef, OtpInputProps>((props, ref) => {
     filledPinCodeContainerStyle,
     disabledPinCodeContainerStyle,
     placeholderTextStyle,
+    placeholderPinCodeContainerStyle,
+    errorPinCodeContainerStyle,
   } = theme;
 
   useImperativeHandle(ref, () => ({
@@ -203,11 +262,15 @@ export const OtpInput = forwardRef<OtpInputRef, OtpInputProps>((props, ref) => {
 
   const generatePinCodeContainerStyle = (
     isFocusedContainer: boolean,
-    char: string | undefined
+    char: string | undefined,
+    isPlaceholderCell: boolean
   ) => {
     const stylesArray: (ViewStyle | undefined)[] = [
       {
         ...styles.codeContainer,
+        height: cellHeight,
+        width: cellWidth,
+        borderRadius: cellBorderRadius,
         borderColor: colors.border,
         backgroundColor: colors.surface,
       },
@@ -225,6 +288,17 @@ export const OtpInput = forwardRef<OtpInputRef, OtpInputProps>((props, ref) => {
       stylesArray.push(filledPinCodeContainerStyle);
     }
 
+    if (placeholderPinCodeContainerStyle && isPlaceholderCell) {
+      stylesArray.push(placeholderPinCodeContainerStyle);
+    }
+
+    if (error) {
+      stylesArray.push({ borderColor: colors.destructive });
+      if (errorPinCodeContainerStyle) {
+        stylesArray.push(errorPinCodeContainerStyle);
+      }
+    }
+
     if (disabledPinCodeContainerStyle && disabled) {
       stylesArray.push(disabledPinCodeContainerStyle);
     }
@@ -238,7 +312,17 @@ export const OtpInput = forwardRef<OtpInputRef, OtpInputProps>((props, ref) => {
   };
 
   return (
-    <View style={[styles.container, containerStyle, inputsContainerStyle]}>
+    <View
+      style={[
+        styles.container,
+        cellGap !== undefined
+          ? { justifyContent: 'flex-start', gap: cellGap }
+          : undefined,
+        style,
+        containerStyle,
+        inputsContainerStyle,
+      ]}
+    >
       {Array(numberOfDigits)
         .fill(0)
         .map((_, index) => {
@@ -258,7 +342,11 @@ export const OtpInput = forwardRef<OtpInputRef, OtpInputProps>((props, ref) => {
               key={`${char}-${index}`}
               disabled={disabled}
               onPress={handlePress}
-              style={generatePinCodeContainerStyle(isFocusedContainer, char)}
+              style={generatePinCodeContainerStyle(
+                isFocusedContainer,
+                char,
+                isPlaceholderCell
+              )}
               testID="otp-input"
             >
               {isFocusedInput && !hideStick ? (
@@ -283,7 +371,7 @@ export const OtpInput = forwardRef<OtpInputRef, OtpInputProps>((props, ref) => {
                     textProps?.style,
                   ]}
                 >
-                  {char && secureTextEntry ? '•' : char}
+                  {char && secureTextEntry ? secureCharacter : char}
                 </Text>
               )}
             </Pressable>

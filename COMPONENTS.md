@@ -275,8 +275,14 @@ A one-time-code input: a row of digit cells backed by a single hidden text input
 - `blurOnFilled`: Dismiss keyboard when complete (default: `false`)
 - `hideStick`: Hide the blinking caret (default: `false`)
 - `focusStickBlinkingDuration`: Caret blink duration in ms (default: `350`)
-- `secureTextEntry`: Mask entered characters with `•` (default: `false`)
-- `theme`: Style overrides (`containerStyle`, `pinCodeContainerStyle`, `pinCodeTextStyle`, `focusStickStyle`, `focusedPinCodeContainerStyle`, `filledPinCodeContainerStyle`, `disabledPinCodeContainerStyle`, `placeholderTextStyle`)
+- `secureTextEntry`: Mask entered characters (default: `false`)
+- `secureCharacter`: Mask character when `secureTextEntry` is set (default: `'•'`)
+- `style`: Container style (applied before `theme.containerStyle`)
+- `cellWidth` / `cellHeight`: Size of each digit cell (default: `44` / `60`)
+- `cellGap`: Fixed gap between cells; when set, cells lay out from the start instead of spreading across the full width
+- `cellBorderRadius`: Corner radius of each cell (default: `12`)
+- `error`: Show error state — destructive border on all cells (default: `false`)
+- `theme`: Style overrides for every part (`containerStyle`, `pinCodeContainerStyle`, `pinCodeTextStyle`, `focusStickStyle`, `focusedPinCodeContainerStyle`, `filledPinCodeContainerStyle`, `disabledPinCodeContainerStyle`, `placeholderPinCodeContainerStyle`, `placeholderTextStyle`, `errorPinCodeContainerStyle`). Any `ViewStyle`/`TextStyle` works — e.g. set `width`, `height`, `borderRadius`, `fontSize`, or `fontWeight` in `pinCodeContainerStyle` / `pinCodeTextStyle`. Precedence: defaults → `cellWidth`/`cellHeight`/`cellBorderRadius` → `theme.pinCodeContainerStyle` → focused → filled → placeholder → error → disabled
 - `disabled`: Disable interaction (default: `false`)
 - `textInputProps` / `textProps`: Extra props forwarded to the hidden input / cell text
 - `type`: `'numeric'` | `'alpha'` | `'alphanumeric'` (default: `'numeric'`)
@@ -302,6 +308,24 @@ function VerifyCode() {
     />
   );
 }
+```
+
+### Custom styling
+
+```tsx
+<OtpInput
+  numberOfDigits={4}
+  cellWidth={56}
+  cellHeight={64}
+  cellGap={12}
+  cellBorderRadius={16}
+  error={hasError}
+  theme={{
+    pinCodeContainerStyle: { backgroundColor: '#F2F2F7' },
+    focusedPinCodeContainerStyle: { borderWidth: 2 },
+    pinCodeTextStyle: { fontSize: 22, fontWeight: '700' },
+  }}
+/>
 ```
 
 ## Label

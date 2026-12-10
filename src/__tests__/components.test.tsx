@@ -106,6 +106,28 @@ describe('Component Props', () => {
     expect(element.props.numberOfDigits).toBe(4);
   });
 
+  it('OtpInput should accept styling props', () => {
+    const element = React.createElement(OtpInput, {
+      cellWidth: 56,
+      cellHeight: 64,
+      cellGap: 12,
+      cellBorderRadius: 16,
+      secureCharacter: '*',
+      error: true,
+      theme: { pinCodeContainerStyle: { backgroundColor: '#F2F2F7' } },
+    });
+    expect(element.type).toBe(OtpInput);
+    expect(element.props.cellWidth).toBe(56);
+    expect(element.props.cellHeight).toBe(64);
+    expect(element.props.cellGap).toBe(12);
+    expect(element.props.cellBorderRadius).toBe(16);
+    expect(element.props.secureCharacter).toBe('*');
+    expect(element.props.error).toBe(true);
+    expect(element.props.theme?.pinCodeContainerStyle?.backgroundColor).toBe(
+      '#F2F2F7'
+    );
+  });
+
   it('Label should accept children prop', () => {
     const element = React.createElement(Label, { children: 'Name' });
     expect(element.type).toBe(Label);

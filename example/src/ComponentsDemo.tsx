@@ -229,6 +229,22 @@ export const ComponentsDemo: React.FC = () => {
             />
             <Label muted>Secure entry (4 digits)</Label>
             <OtpInput numberOfDigits={4} secureTextEntry autoFocus={false} />
+            <Label muted>Customized (size, gap, radius, theme)</Label>
+            <OtpInput
+              numberOfDigits={4}
+              cellWidth={56}
+              cellHeight={64}
+              cellGap={12}
+              cellBorderRadius={16}
+              autoFocus={false}
+              theme={{
+                pinCodeContainerStyle: { backgroundColor: '#F2F2F7' },
+                focusedPinCodeContainerStyle: { borderWidth: 2 },
+                pinCodeTextStyle: { fontSize: 22, fontWeight: '700' },
+              }}
+            />
+            <Label muted>Error state</Label>
+            <OtpInput numberOfDigits={4} error autoFocus={false} />
           </View>
         </View>
 
