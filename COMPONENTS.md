@@ -260,6 +260,50 @@ function MyComponent() {
 }
 ```
 
+## OtpInput
+
+A one-time-code input: a row of digit cells backed by a single hidden text input, with a blinking caret stick, placeholder cells, and SMS / one-time-code autofill.
+
+### Props
+
+- `numberOfDigits`: Number of cells (default: `6`)
+- `autoFocus`: Focus on mount (default: `true`)
+- `focusColor`: Focused border / caret color (default: theme `primary`)
+- `onTextChange`: Called on every change
+- `onFilled`: Called when all digits are entered
+- `onFocus` / `onBlur`: Focus callbacks
+- `blurOnFilled`: Dismiss keyboard when complete (default: `false`)
+- `hideStick`: Hide the blinking caret (default: `false`)
+- `focusStickBlinkingDuration`: Caret blink duration in ms (default: `350`)
+- `secureTextEntry`: Mask entered characters with `•` (default: `false`)
+- `theme`: Style overrides (`containerStyle`, `pinCodeContainerStyle`, `pinCodeTextStyle`, `focusStickStyle`, `focusedPinCodeContainerStyle`, `filledPinCodeContainerStyle`, `disabledPinCodeContainerStyle`, `placeholderTextStyle`)
+- `disabled`: Disable interaction (default: `false`)
+- `textInputProps` / `textProps`: Extra props forwarded to the hidden input / cell text
+- `type`: `'numeric'` | `'alpha'` | `'alphanumeric'` (default: `'numeric'`)
+- `placeholder`: Shown in empty cells; a single character is repeated across cells
+
+The ref exposes `clear()`, `focus()`, `setValue(value)`, and `blur()`.
+
+### Example
+
+```tsx
+import * as React from 'react';
+import { OtpInput, type OtpInputRef } from 'yooo-native';
+
+function VerifyCode() {
+  const ref = React.useRef<OtpInputRef>(null);
+  return (
+    <OtpInput
+      ref={ref}
+      numberOfDigits={6}
+      placeholder="•"
+      blurOnFilled
+      onFilled={(code) => verify(code)}
+    />
+  );
+}
+```
+
 ## Label
 
 Form label text.

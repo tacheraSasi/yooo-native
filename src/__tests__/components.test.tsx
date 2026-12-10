@@ -5,6 +5,7 @@ import { Avatar } from '../avatar';
 import { Card } from '../card';
 import { Switch } from '../switch';
 import { Input } from '../input';
+import { OtpInput } from '../otp-input';
 import { Label } from '../label';
 import { Separator } from '../separator';
 import { YoooProvider } from '../theme';
@@ -42,6 +43,12 @@ describe('Component Exports', () => {
 
   it('should export Input component', () => {
     expect(Input).toBeDefined();
+  });
+
+  it('should export OtpInput component', () => {
+    expect(OtpInput).toBeDefined();
+    // forwardRef components are objects with a render function
+    expect(typeof OtpInput).toBe('object');
   });
 
   it('should export Label component', () => {
@@ -91,6 +98,12 @@ describe('Component Props', () => {
   it('Input should accept placeholder prop', () => {
     const element = React.createElement(Input, { placeholder: 'Email' });
     expect(element.props.placeholder).toBe('Email');
+  });
+
+  it('OtpInput should accept numberOfDigits prop', () => {
+    const element = React.createElement(OtpInput, { numberOfDigits: 4 });
+    expect(element.type).toBe(OtpInput);
+    expect(element.props.numberOfDigits).toBe(4);
   });
 
   it('Label should accept children prop', () => {

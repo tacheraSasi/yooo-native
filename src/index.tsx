@@ -53,6 +53,12 @@ export { Avatar, type AvatarProps, type AvatarSize } from './avatar';
 export { Card, type CardProps, type CardVariant } from './card';
 export { Switch, type SwitchProps, type SwitchSize } from './switch';
 export { Input, type InputProps } from './input';
+export {
+  OtpInput,
+  type OtpInputProps,
+  type OtpInputRef,
+  type OtpInputTheme,
+} from './otp-input';
 export { Label, type LabelProps } from './label';
 export { Separator, type SeparatorProps } from './separator';
 export { Checkbox, type CheckboxProps, type CheckboxSize } from './checkbox';
