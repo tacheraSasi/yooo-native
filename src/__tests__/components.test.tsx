@@ -5,6 +5,7 @@ import { Avatar } from '../avatar';
 import { Card } from '../card';
 import { Switch } from '../switch';
 import { Input } from '../input';
+import { OtpInput } from '../otp-input';
 import { Label } from '../label';
 import { Separator } from '../separator';
 import { YoooProvider } from '../theme';
@@ -42,6 +43,12 @@ describe('Component Exports', () => {
 
   it('should export Input component', () => {
     expect(Input).toBeDefined();
+  });
+
+  it('should export OtpInput component', () => {
+    expect(OtpInput).toBeDefined();
+    // forwardRef components are objects with a render function
+    expect(typeof OtpInput).toBe('object');
   });
 
   it('should export Label component', () => {
@@ -91,6 +98,34 @@ describe('Component Props', () => {
   it('Input should accept placeholder prop', () => {
     const element = React.createElement(Input, { placeholder: 'Email' });
     expect(element.props.placeholder).toBe('Email');
+  });
+
+  it('OtpInput should accept numberOfDigits prop', () => {
+    const element = React.createElement(OtpInput, { numberOfDigits: 4 });
+    expect(element.type).toBe(OtpInput);
+    expect(element.props.numberOfDigits).toBe(4);
+  });
+
+  it('OtpInput should accept styling props', () => {
+    const element = React.createElement(OtpInput, {
+      cellWidth: 56,
+      cellHeight: 64,
+      cellGap: 12,
+      cellBorderRadius: 16,
+      secureCharacter: '*',
+      error: true,
+      theme: { pinCodeContainerStyle: { backgroundColor: '#F2F2F7' } },
+    });
+    expect(element.type).toBe(OtpInput);
+    expect(element.props.cellWidth).toBe(56);
+    expect(element.props.cellHeight).toBe(64);
+    expect(element.props.cellGap).toBe(12);
+    expect(element.props.cellBorderRadius).toBe(16);
+    expect(element.props.secureCharacter).toBe('*');
+    expect(element.props.error).toBe(true);
+    expect(element.props.theme?.pinCodeContainerStyle?.backgroundColor).toBe(
+      '#F2F2F7'
+    );
   });
 
   it('Label should accept children prop', () => {

@@ -7,6 +7,7 @@ import {
   RadioGroup,
   Radio,
   Input,
+  OtpInput,
   TextArea,
   Label,
   Separator,
@@ -211,6 +212,39 @@ export const ComponentsDemo: React.FC = () => {
             <Input placeholder="Invalid input" error />
             <Label>Message</Label>
             <TextArea placeholder="Write something..." rows={3} />
+          </View>
+        </View>
+
+        <Separator />
+
+        {/* ── OtpInput ──────────────────────────────────── */}
+        <View style={[section, { marginTop: 20 }]}>
+          <Text style={sectionTitle}>OtpInput</Text>
+          <View style={{ gap: 10 }}>
+            <Label>Verification code</Label>
+            <OtpInput
+              placeholder="•"
+              blurOnFilled
+              onFilled={(code) => console.log('OTP filled:', code)}
+            />
+            <Label muted>Secure entry (4 digits)</Label>
+            <OtpInput numberOfDigits={4} secureTextEntry autoFocus={false} />
+            <Label muted>Customized (size, gap, radius, theme)</Label>
+            <OtpInput
+              numberOfDigits={4}
+              cellWidth={56}
+              cellHeight={64}
+              cellGap={12}
+              cellBorderRadius={16}
+              autoFocus={false}
+              theme={{
+                pinCodeContainerStyle: { backgroundColor: '#F2F2F7' },
+                focusedPinCodeContainerStyle: { borderWidth: 2 },
+                pinCodeTextStyle: { fontSize: 22, fontWeight: '700' },
+              }}
+            />
+            <Label muted>Error state</Label>
+            <OtpInput numberOfDigits={4} error autoFocus={false} />
           </View>
         </View>
 
