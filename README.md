@@ -1,19 +1,19 @@
 # yooo-native
 
-A React Native UI library with toasts, alerts, and ready-to-use components — built on Reanimated 3 for smooth 60 FPS animations.
+A React Native UI library with toasts, alerts, and ready-to-use components. Built on Reanimated 3 for smooth 60 FPS animations.
 
 <!-- ![yooo-native](https://github.com/user-attachments/assets/0baf95df-9c99-4db6-877e-1edcc0eca0d4) -->
 
 ## Features
 
-- **Toasts** — success, error, warning, info, promise, and custom variants
-- **Alert Dialogs** — drop-in replacement for `Alert.alert()` with `alert.dialog()`
-- **UI Components** — Button, Input, Switch, Badge, Avatar, Card, Spinner, Label, Separator
-- **14+ SVG Icons** — Check, Bell, Heart, Star, ChevronRight, and more
-- **Theming** — built-in dark mode with `YoooProvider`
-- **Performant** — Reanimated 3 animations at 60 FPS
-- **Expo & NativeWind** compatible
-- **Works outside React components** — call `toast()` or `alert()` from anywhere
+- **Toasts**: success, error, warning, info, loading, promise, and custom variants
+- **Alert dialogs**: centered alerts plus `alert.dialog()`, a drop-in replacement for `Alert.alert()`
+- **18 UI components**: Accordion, Avatar, Badge, Button, Card, Checkbox, Dialog, Input, Label, OtpInput, Progress, Radio, Separator, Skeleton, Spinner, Switch, Tabs, TextArea
+- **13 SVG icons**: CircleCheck, CircleX, Info, TriangleAlert, X, Loader, Bell, Heart, Star, Check, AlertCircle, ChevronRight, ChevronDown
+- **Theming**: built-in dark mode with `YoooProvider`, plus `useYoooTheme` and `useYoooColors` hooks
+- **Performant**: Reanimated 3 animations at 60 FPS
+- **Expo and NativeWind compatible**
+- **Works outside React components**: call `toast()` or `alert()` from anywhere once a `Toaster` is mounted
 
 ## Showcase
 
@@ -41,6 +41,8 @@ npm install react-native-reanimated react-native-gesture-handler react-native-sa
 - [React Native Gesture Handler](https://docs.swmansion.com/react-native-gesture-handler/docs/)
 - [React Native Safe Area Context](https://docs.expo.dev/versions/latest/sdk/safe-area-context/)
 - [React Native SVG](https://github.com/software-mansion/react-native-svg)
+
+See [Getting started](documentation/getting-started.md) for the full setup, including `SafeAreaProvider` and `GestureHandlerRootView` placement.
 
 ## Quick Start
 
@@ -78,6 +80,8 @@ toast.promise(fetchData(), {
 });
 ```
 
+Full API, options table, update/dismiss/wiggle, and custom toasts: [Toast documentation](documentation/toast.md) and [Toaster documentation](documentation/toaster.md).
+
 ## Alert Dialogs
 
 ```tsx
@@ -103,11 +107,11 @@ alert.dialog('Delete Item', 'This cannot be undone.', [
 alert.custom(<YourCustomComponent />);
 ```
 
+Full API and button mapping rules: [Alert documentation](documentation/alert.md).
+
 ## Components
 
-All components are theme-aware via `YoooProvider`.
-
-### Button
+All components are theme-aware via `YoooProvider`. Each component has its own detailed page in [`documentation/components/`](documentation/README.md) with props, defaults, examples, and behavior notes.
 
 ```tsx
 import { Button, Check } from 'yooo-native';
@@ -117,84 +121,38 @@ import { Button, Check } from 'yooo-native';
 <Button variant="ghost" loading>Loading...</Button>
 ```
 
-Variants: `primary` | `secondary` | `destructive` | `ghost`  
-Sizes: `small` | `medium` | `large`
-
-### Input
-
 ```tsx
-import { Input, Label } from 'yooo-native';
+import { Input, Label, OtpInput } from 'yooo-native';
 
 <Label>Email</Label>
 <Input placeholder="you@example.com" autoCapitalize="none" />
 <Input error placeholder="Required field" />
+
+<Label>Verification code</Label>
+<OtpInput numberOfDigits={6} placeholder="•" onFilled={(code) => verify(code)} />
 ```
 
-### Switch
-
 ```tsx
-import { Switch } from 'yooo-native';
+import { Switch, Badge, Bell, Avatar, Card, Spinner, Separator } from 'yooo-native';
 
-<Switch value={enabled} onValueChange={setEnabled} />;
-```
-
-Sizes: `small` | `medium`
-
-### Badge
-
-```tsx
-import { Badge, Bell } from 'yooo-native';
-
+<Switch value={enabled} onValueChange={setEnabled} />
 <Badge variant="success">Active</Badge>
-<Badge variant="error">5</Badge>
 <Badge variant="info" icon={<Bell size={12} color="#FFF" />}>3 notifications</Badge>
-```
-
-Variants: `default` | `success` | `error` | `warning` | `info`
-
-### Avatar
-
-```tsx
-import { Avatar } from 'yooo-native';
-
-<Avatar source={{ uri: 'https://example.com/photo.jpg' }} size="large" />
 <Avatar name="John Doe" size="medium" backgroundColor="#FF0000" />
-```
-
-Sizes: `small` | `medium` | `large` | `xlarge`
-
-### Card
-
-```tsx
-import { Card } from 'yooo-native';
-
 <Card variant="elevated"><Text>Elevated card with shadow</Text></Card>
-<Card variant="outlined"><Text>Outlined card</Text></Card>
-<Card variant="filled"><Text>Filled card</Text></Card>
-```
-
-### Spinner
-
-```tsx
-import { Spinner } from 'yooo-native';
-
-<Spinner size="medium" color="#007AFF" />;
-```
-
-### Label & Separator
-
-```tsx
-import { Label, Separator } from 'yooo-native';
-
-<Label>Username</Label>
-<Label muted>Optional</Label>
-<Separator />
+<Spinner size="medium" color="#007AFF" />
 <Separator orientation="vertical" />
 ```
 
-### Icons
+Component list with a link to each detailed page:
 
-14 SVG icons included:
+- [Accordion](documentation/components/accordion.md), [Avatar](documentation/components/avatar.md), [Badge](documentation/components/badge.md), [Button](documentation/components/button.md), [Card](documentation/components/card.md), [Checkbox](documentation/components/checkbox.md)
+- [Dialog](documentation/components/dialog.md), [Input](documentation/components/input.md), [Label](documentation/components/label.md), [OtpInput](documentation/components/otp-input.md), [Progress](documentation/components/progress.md), [Radio](documentation/components/radio.md)
+- [Separator](documentation/components/separator.md), [Skeleton](documentation/components/skeleton.md), [Spinner](documentation/components/spinner.md), [Switch](documentation/components/switch.md), [Tabs](documentation/components/tabs.md), [TextArea](documentation/components/textarea.md)
+
+## Icons
+
+13 SVG icons included. Every icon takes `size` (default 24), `color`, and any other `react-native-svg` props.
 
 ```tsx
 import { CircleCheck, Bell, Heart, Star, Check, Info, X, Loader,
@@ -205,7 +163,14 @@ import { CircleCheck, Bell, Heart, Star, Check, Info, X, Loader,
 <Star size={28} color="#FFD700" />
 ```
 
-See [COMPONENTS.md](./COMPONENTS.md) for full API reference.
+See [Icons documentation](documentation/icons.md) for the full list and guidance.
+
+## Documentation
+
+- [Documentation index](documentation/README.md): every feature and component page
+- [Getting started](documentation/getting-started.md): install and setup
+- [Theming](documentation/theming.md): `YoooProvider`, hooks, and color tokens
+- [COMPONENTS.md](COMPONENTS.md): quick index linking to each detailed page
 
 <!-- ## Recording
 
