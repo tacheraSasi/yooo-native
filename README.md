@@ -42,7 +42,7 @@ npm install react-native-reanimated react-native-gesture-handler react-native-sa
 - [React Native Safe Area Context](https://docs.expo.dev/versions/latest/sdk/safe-area-context/)
 - [React Native SVG](https://github.com/software-mansion/react-native-svg)
 
-See [Getting started](documentation/getting-started.md) for the full setup, including `SafeAreaProvider` and `GestureHandlerRootView` placement.
+See [Getting started](reference/getting-started.md) for the full setup, including `SafeAreaProvider` and `GestureHandlerRootView` placement.
 
 ## Quick Start
 
@@ -80,7 +80,7 @@ toast.promise(fetchData(), {
 });
 ```
 
-Full API, options table, update/dismiss/wiggle, and custom toasts: [Toast documentation](documentation/toast.md) and [Toaster documentation](documentation/toaster.md).
+Full API, options table, update/dismiss/wiggle, and custom toasts: [Toast documentation](reference/toast.md) and [Toaster documentation](reference/toaster.md).
 
 ## Alert Dialogs
 
@@ -107,11 +107,11 @@ alert.dialog('Delete Item', 'This cannot be undone.', [
 alert.custom(<YourCustomComponent />);
 ```
 
-Full API and button mapping rules: [Alert documentation](documentation/alert.md).
+Full API and button mapping rules: [Alert documentation](reference/alert.md).
 
 ## Components
 
-All components are theme-aware via `YoooProvider`. Each component has its own detailed page in [`documentation/components/`](documentation/README.md) with props, defaults, examples, and behavior notes.
+All components are theme-aware via `YoooProvider`. Each component has its own detailed page in [`reference/components/`](reference/README.md) with props, defaults, examples, and behavior notes.
 
 ```tsx
 import { Button, Check } from 'yooo-native';
@@ -146,9 +146,9 @@ import { Switch, Badge, Bell, Avatar, Card, Spinner, Separator } from 'yooo-nati
 
 Component list with a link to each detailed page:
 
-- [Accordion](documentation/components/accordion.md), [Avatar](documentation/components/avatar.md), [Badge](documentation/components/badge.md), [Button](documentation/components/button.md), [Card](documentation/components/card.md), [Checkbox](documentation/components/checkbox.md)
-- [Dialog](documentation/components/dialog.md), [Input](documentation/components/input.md), [Label](documentation/components/label.md), [OtpInput](documentation/components/otp-input.md), [Progress](documentation/components/progress.md), [Radio](documentation/components/radio.md)
-- [Separator](documentation/components/separator.md), [Skeleton](documentation/components/skeleton.md), [Spinner](documentation/components/spinner.md), [Switch](documentation/components/switch.md), [Tabs](documentation/components/tabs.md), [TextArea](documentation/components/textarea.md)
+- [Accordion](reference/components/accordion.md), [Avatar](reference/components/avatar.md), [Badge](reference/components/badge.md), [Button](reference/components/button.md), [Card](reference/components/card.md), [Checkbox](reference/components/checkbox.md)
+- [Dialog](reference/components/dialog.md), [Input](reference/components/input.md), [Label](reference/components/label.md), [OtpInput](reference/components/otp-input.md), [Progress](reference/components/progress.md), [Radio](reference/components/radio.md)
+- [Separator](reference/components/separator.md), [Skeleton](reference/components/skeleton.md), [Spinner](reference/components/spinner.md), [Switch](reference/components/switch.md), [Tabs](reference/components/tabs.md), [TextArea](reference/components/textarea.md)
 
 ## Icons
 
@@ -163,13 +163,13 @@ import { CircleCheck, Bell, Heart, Star, Check, Info, X, Loader,
 <Star size={28} color="#FFD700" />
 ```
 
-See [Icons documentation](documentation/icons.md) for the full list and guidance.
+See [Icons documentation](reference/icons.md) for the full list and guidance.
 
 ## Documentation
 
-- [Documentation index](documentation/README.md): every feature and component page
-- [Getting started](documentation/getting-started.md): install and setup
-- [Theming](documentation/theming.md): `YoooProvider`, hooks, and color tokens
+- [Documentation index](reference/README.md): every feature and component page
+- [Getting started](reference/getting-started.md): install and setup
+- [Theming](reference/theming.md): `YoooProvider`, hooks, and color tokens
 - [COMPONENTS.md](COMPONENTS.md): quick index linking to each detailed page
 
 <!-- ## Recording
